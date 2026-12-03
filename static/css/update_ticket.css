@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #f3f5fa;
+    font-family: 'Inter', sans-serif;
+}
+
+form {
+    width: 100%;
+    max-width: 470px;
+    padding: 40px;
+    background: white;
+    border: 1px solid #e8ebf2;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(30, 45, 80, 0.08);
+    animation: appear 0.5s ease;
+}
+
+form::before {
+    content: "EDIT TICKET";
+    display: block;
+    margin-bottom: 30px;
+    color: #6366f1;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+input,
+select {
+    display: block;
+    width: 100%;
+    height: 52px;
+    margin-bottom: 16px;
+    padding: 0 16px;
+    background: #f9fafc;
+    border: 1px solid #e3e7ef;
+    border-radius: 11px;
+    outline: none;
+    color: #172033;
+    font-size: 14px;
+    transition: 0.25s;
+}
+
+input:focus,
+select:focus {
+    background: white;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.10);
+}
+
+select {
+    cursor: pointer;
+}
+
+button {
+    width: 100%;
+    height: 52px;
+    margin-top: 5px;
+    background: #5145e5;
+    border: none;
+    border-radius: 11px;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    background: #4035ca;
+    transform: translateY(-2px);
+}
+
+a {
+    display: block;
+    margin-top: 23px;
+    text-align: center;
+    color: #7b8497;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #5145e5;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 500px) {
+    form {
+        padding: 28px 22px;
+    }
+}

@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/create_category.css' %}">
+</head>
+<body>
+    <form method="post">
+        {% csrf_token %}
+        <input name="name" placeholder="NAME">
+        <input name="description" placeholder="DESCRIPTION">
+        <button type="submit">Save</button>
+    </form>
+    <a href="{% url "home" %}">Home</a>
+</body>
+</html>

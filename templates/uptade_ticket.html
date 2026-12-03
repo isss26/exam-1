@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/update_ticket.css' %}">
+</head>
+<body>
+    <form method="post">
+        {% csrf_token %}
+        <input name="title" value="title">
+        <input name="description" value="description">
+        <input name="status" value="status">
+        <input name="priority" value="priority">
+        <select name="category">
+            {% for i in category %}
+            <option value="{{i.id}}">{{i.name}}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Save</button>
+    </form>
+    <a href="{% url "home" %}">home</a>
+</body>
+</html>

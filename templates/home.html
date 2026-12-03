@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+    <h1>Hello</h1>
+    {% csrf_token %}
+    <a href="{% url "create_category" %}">Create Category</a>
+    {% for i in category %}
+    <p>{{i.name}}</p>
+    <a href="{% url "update_category" i.id %}">Update Category</a>
+    <a href="{% url "delete_category" i.id %}">Delete Category</a>
+    {% endfor %}
+    <br>
+    <a href="{% url "create_ticket" %}">Create Ticket</a>
+    {% for i in ticket %}
+    <p>{{i.title}}</p>
+    <a href="{% url "uptade_ticket" i.id %}">Update Ticket</a>
+    <a href="{% url "delete_ticker" i.id %}">Delete Ticket</a>
+    {% endfor %}
+</body>
+</html>
